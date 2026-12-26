@@ -6,7 +6,5 @@ report/
 quarantena/
 build/
 dist/
-*.spec
 *.zip
-*.ico
 regole/yara-forge-*

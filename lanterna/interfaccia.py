@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import queue
+import sys
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -95,13 +96,22 @@ class App(tk.Tk):
         testata = tk.Frame(self, bg=SCURO)
         testata.pack(fill="x")
         pad_nome = (16, 0)
-        ris = os.path.join(os.path.dirname(__file__), "risorse", "logo.png")
-        try:
-            self._logo = tk.PhotoImage(file=ris)
-            tk.Label(testata, image=self._logo, bg=SCURO).pack(side="left", padx=(14, 0), pady=8)
-            pad_nome = (8, 0)
-        except Exception:
-            self._logo = None
+        self._logo = None
+        qui = os.path.dirname(__file__)
+        candidati = [os.path.join(qui, "risorse", "logo.png")]
+        mei = getattr(sys, "_MEIPASS", None)  # cartella di PyInstaller quando congelato
+        if mei:
+            candidati += [os.path.join(mei, "lanterna", "risorse", "logo.png"),
+                          os.path.join(mei, "risorse", "logo.png")]
+        for ris in candidati:
+            if os.path.exists(ris):
+                try:
+                    self._logo = tk.PhotoImage(file=ris)
+                    tk.Label(testata, image=self._logo, bg=SCURO).pack(side="left", padx=(14, 0), pady=8)
+                    pad_nome = (8, 0)
+                    break
+                except Exception:
+                    self._logo = None
         tk.Label(testata, text="Lanterna", bg=SCURO, fg="white",
                  font=("Segoe UI", 18, "bold")).pack(side="left", padx=pad_nome, pady=12)
         tk.Label(testata, text="scanner anti-malware  ·  ideato da Fabio C.",

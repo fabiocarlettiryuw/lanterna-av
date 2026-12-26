@@ -85,6 +85,12 @@ python -m lanterna sorveglia ~/Downloads --regole regole --quarantena-auto
 ```
 The GUI has the same feature with a Start/Stop toggle.
 
+## Windows executable
+
+Lanterna runs as a single `.exe` on Windows 11. Build it on Windows with
+PyInstaller: see **BUILD-WINDOWS.md** (or run `build-windows.bat`).
+Output: `dist\Lanterna.exe`, with the shield icon.
+
 ## License
 
 GPL-2.0-or-later (compatible with ClamAV). See `LICENSE`.

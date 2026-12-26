@@ -102,6 +102,12 @@ python -m lanterna sorveglia ~/Download --regole regole --quarantena-auto
 Nell'interfaccia grafica trovi la stessa funzione con l'interruttore
 **Avvia/Ferma sorveglianza**.
 
+## Eseguibile per Windows
+
+Lanterna gira come eseguibile unico `.exe` su Windows 11. Il pacchetto si
+costruisce su Windows con PyInstaller: vedi **BUILD-WINDOWS.md** (o lancia
+`build-windows.bat`). Risultato: `dist\Lanterna.exe`, con icona scudo.
+
 ## Licenza
 
 GPL-2.0-or-later (compatibile con ClamAV). Vedi `LICENSE`.

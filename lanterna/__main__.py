@@ -19,7 +19,7 @@ from .nucleo import Lanterna, MotoreClam, MotoreYara, Esito
 from .quarantena import Quarantena
 from . import report as _report
 
-VERSIONE = "0.3.4"
+VERSIONE = "0.3.5"
 
 
 def _file_sotto(percorso: str):
