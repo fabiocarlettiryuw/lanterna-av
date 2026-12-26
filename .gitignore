@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+report/
+quarantena/
+build/
+dist/
+*.spec
+*.zip
+*.ico
+regole/yara-forge-*

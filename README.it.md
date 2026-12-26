@@ -1,0 +1,107 @@
+# Lanterna
+
+```
+      .---.         __                __                       
+     /_____\       / /   ____ _____  / /____  _________  ____ _
+     |() ()|      / /   / __ `/ __ \/ __/ _ \/ ___/ __ \/ __ `/
+     | \_/ |     / /___/ /_/ / / / / /_/  __/ /  / / / / /_/ / 
+     |_____|    /_____/\__,_/_/ /_/\__/\___/_/  /_/ /_/\__,_/  
+     /#####\                                                   
+    '-------'   
+```
+
+
+Scanner anti-malware **gratuito e open source** per **Windows 11 e Linux**, con
+interfaccia semplice. Unisce due motori open source — **ClamAV** (firme note) e
+**YARA** (regole di comportamento sospetto) — spiega perché un file è stato
+segnalato e lascia a te la decisione.
+
+Lanterna **affianca** Microsoft Defender, non lo sostituisce. I prodotti
+commerciali rilevano di più: questo è un secondo parere, senza pubblicità,
+telemetria o account.
+
+> Ideato da **Fabio C.**
+> Progetto indipendente, non affiliato né approvato dal progetto ClamAV.
+
+## Scopo
+
+Unire motori open source complementari — ClamAV (malware noto) e YARA (pattern sospetti) — con sorveglianza in tempo reale e quarantena, per una protezione **basica ma valida** dei sistemi Windows e Linux: pensata per affiancare l'antivirus principale e restare interamente locale.
+
+## Come funziona
+
+1. **ClamAV** cerca le minacce note, anche dentro archivi e documenti.
+2. **YARA** applica le regole pubbliche e le tue.
+3. Lanterna unisce i risultati in tre esiti:
+   - **Rilevato** — minaccia nota (ClamAV)
+   - **Sospetto** — solo YARA: da valutare, può colpire anche software legittimo
+   - **Nessun riscontro** — non significa "sicuro": nessuno scanner lo garantisce
+4. Scrive un **report** in Markdown e JSON con lo **SHA-256** di ogni file.
+
+Di base **segnala soltanto**. La **quarantena** sposta i file (senza cancellarli)
+ed è un passo separato, chiesto esplicitamente; il ripristino è sempre possibile.
+
+
+## Interfaccia grafica
+
+```bash
+python -m lanterna gui --regole regole
+```
+
+Scegli una cartella o un file, premi **Scansiona**, e nella lista i file
+Rilevati sono in rosso e i Sospetti in arancione. Seleziona quelli da isolare
+e premi **Metti in quarantena i selezionati**.
+
+## Requisiti
+
+- Python 3.10+
+- `pip install yara-x`
+- **ClamAV** installato (facoltativo ma consigliato): su Linux `sudo apt install clamav`,
+  su Windows il pacchetto ufficiale da clamav.net. Senza ClamAV funziona il solo motore YARA.
+
+## Uso (riga di comando)
+
+```bash
+# analizza una cartella (solo segnalazione)
+python -m lanterna scansiona ~/Download --regole regole
+
+# analizza e metti in quarantena i file trovati (chiede conferma)
+python -m lanterna scansiona ~/Download --regole regole --quarantena
+
+# elenco e ripristino
+python -m lanterna quarantena-elenco
+python -m lanterna ripristina <id>
+```
+
+## Regole YARA
+
+La cartella `regole/` contiene solo un esempio innocuo per il collaudo. Per l'uso
+vero scarica un pacchetto curato, ad esempio **YARA Forge** (livello *core*), e
+mettilo lì. Ogni raccolta ha la sua licenza: controllala prima di ridistribuirla.
+
+Sui PC di chi lavora in sicurezza, YARA segnalerà strumenti legittimi (Metasploit,
+hydra e simili): è previsto un elenco di eccezioni basato su hash.
+
+## Stato
+
+Versione 0.3.0: nucleo, riga di comando, interfaccia grafica ridisegnata e
+sorveglianza in tempo reale. ClamAV ora analizza l'intera cartella in una sola
+passata (molto piu' veloce). In arrivo: voce nel menu col tasto destro e
+pacchetto `.exe` portatile per Windows.
+
+
+## Sorveglianza in tempo reale
+
+Controlla una cartella (es. Download) e segnala i file appena arrivano.
+
+```bash
+python -m lanterna sorveglia ~/Download --regole regole
+# con quarantena automatica (di base solo avviso):
+python -m lanterna sorveglia ~/Download --regole regole --quarantena-auto
+```
+
+Nell'interfaccia grafica trovi la stessa funzione con l'interruttore
+**Avvia/Ferma sorveglianza**.
+
+## Licenza
+
+GPL-2.0-or-later (compatibile con ClamAV). Vedi `LICENSE`.
