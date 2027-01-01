@@ -23,6 +23,8 @@ telemetria o account.
 > Ideato da **Fabio C.**
 > Progetto indipendente, non affiliato né approvato dal progetto ClamAV.
 
+**Anche su SourceForge:** <https://sourceforge.net/projects/lanterna-av/>
+
 ## Scopo
 
 Unire motori open source complementari — ClamAV (malware noto) e YARA (pattern sospetti) — con sorveglianza in tempo reale e quarantena, per una protezione **basica ma valida** dei sistemi Windows e Linux: pensata per affiancare l'antivirus principale e restare interamente locale.

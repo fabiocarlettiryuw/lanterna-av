@@ -22,6 +22,8 @@ products detect more; this is a second opinion, with no ads, no telemetry, no ac
 > Created by **Fabio C.**
 > Independent project, not affiliated with or endorsed by the ClamAV project.
 
+**Also on SourceForge:** <https://sourceforge.net/projects/lanterna-av/>
+
 ## Purpose
 
 Combine complementary open-source engines — ClamAV (known malware) and YARA (suspicious patterns) — with real-time folder watch and quarantine, for a **basic but solid** protection of Windows and Linux systems: meant to sit alongside your main antivirus and stay entirely local.
