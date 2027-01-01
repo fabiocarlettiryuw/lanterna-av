@@ -51,14 +51,34 @@ python -m lanterna gui --regole regole
 
 Scegli una cartella o un file, premi **Scansiona**, e nella lista i file
 Rilevati sono in rosso e i Sospetti in arancione. Seleziona quelli da isolare
-e premi **Metti in quarantena i selezionati**.
+e premi **Quarantena selezionati**.
 
-## Requisiti
+## Provarla
 
-- Python 3.10+
-- `pip install yara-x`
-- **ClamAV** installato (facoltativo ma consigliato): su Linux `sudo apt install clamav`,
-  su Windows il pacchetto ufficiale da clamav.net. Senza ClamAV funziona il solo motore YARA.
+![Lanterna con due file di prova innocui](docs/schermata.png)
+
+**Linux** (Debian, Ubuntu e derivate):
+
+```bash
+sudo apt install git python3-venv python3-tk clamav
+git clone https://github.com/fabiocarlettiryuw/lanterna-av.git
+cd lanterna-av
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python avvia_gui.py
+```
+
+**Windows 11:** installa Python da python.org spuntando *Add Python to PATH*, scompatta lo
+zip della versione e lancia nella sua cartella:
+
+```
+pip install -r requirements.txt
+python avvia_gui.py
+```
+
+Serve Python 3.10 o successivo. **ClamAV** è facoltativo ma consigliato: senza, funziona
+il solo motore YARA. La regola YARA inclusa è una prova innocua: prima di usarla sul serio
+scarica quelle vere dal menu *Aggiornamenti*.
 
 ## Uso (riga di comando)
 
@@ -85,7 +105,7 @@ hydra e simili): è previsto un elenco di eccezioni basato su hash.
 
 ## Stato
 
-Versione 0.3.0: nucleo, riga di comando, interfaccia grafica ridisegnata e
+Versione 0.3.5: nucleo, riga di comando, interfaccia grafica ridisegnata e
 sorveglianza in tempo reale. ClamAV ora analizza l'intera cartella in una sola
 passata (molto piu' veloce). In arrivo: voce nel menu col tasto destro e
 pacchetto `.exe` portatile per Windows.
@@ -112,4 +132,5 @@ costruisce su Windows con PyInstaller: vedi **BUILD-WINDOWS.md** (o lancia
 
 ## Licenza
 
-GPL-2.0-or-later (compatibile con ClamAV). Vedi `LICENSE`.
+Copyright (C) 2026 Fabio Carletti (Ryuw). GPL-2.0-or-later: puoi usare la versione 2 della
+licenza, il cui testo è in `LICENSE`, o una successiva. Compatibile con ClamAV.

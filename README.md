@@ -52,11 +52,32 @@ Pick a folder or file, press **Scansiona**, and in the list Detected files are
 red and Suspicious ones orange. Select the ones to isolate and press the
 quarantine button.
 
-## Requirements
+## Try it
 
-- Python 3.10+
-- `pip install yara-x`
-- **ClamAV** installed (optional but recommended). Without it, only the YARA engine runs.
+![Lanterna with two harmless test files](docs/schermata.png)
+
+**Linux** (Debian, Ubuntu and derivatives):
+
+```bash
+sudo apt install git python3-venv python3-tk clamav
+git clone https://github.com/fabiocarlettiryuw/lanterna-av.git
+cd lanterna-av
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python avvia_gui.py
+```
+
+**Windows 11:** install Python from python.org with *Add Python to PATH*, unpack the
+release zip and run this in its folder:
+
+```
+pip install -r requirements.txt
+python avvia_gui.py
+```
+
+You need Python 3.10 or later. **ClamAV** is optional but recommended: without it, only
+the YARA engine runs. The bundled YARA rule is a harmless test, so get the real rules
+first from the menu *Aggiornamenti*. The interface is in Italian for now.
 
 ## Usage (CLI)
 
@@ -74,7 +95,7 @@ curated pack such as **YARA Forge** (*core* tier). Each pack has its own license
 
 ## Status
 
-Version 0.3.0: core, CLI, redesigned GUI and real-time folder watch. ClamAV now
+Version 0.3.5: core, CLI, redesigned GUI and real-time folder watch. ClamAV now
 scans the whole folder in a single pass (much faster). Next: right-click menu
 entry and a portable Windows `.exe`.
 
@@ -95,4 +116,5 @@ Output: `dist\Lanterna.exe`, with the shield icon.
 
 ## License
 
-GPL-2.0-or-later (compatible with ClamAV). See `LICENSE`.
+Copyright (C) 2026 Fabio Carletti (Ryuw). GPL-2.0-or-later: you can use version 2 of the
+license, whose text is in `LICENSE`, or any later version. Compatible with ClamAV.
