@@ -11,6 +11,8 @@
 ```
 
 
+*Read this page in [English](README.md).*
+
 Scanner anti-malware **gratuito e open source** per **Windows 11 e Linux**, con
 interfaccia semplice. Unisce due motori open source — **ClamAV** (firme note) e
 **YARA** (regole di comportamento sospetto) — spiega perché un file è stato

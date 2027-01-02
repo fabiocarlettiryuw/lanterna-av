@@ -11,6 +11,8 @@
 ```
 
 
+*Leggi questa pagina in [italiano](README.it.md).*
+
 **Free, open-source** malware scanner for **Windows 11 and Linux**, with a simple
 interface. It combines two open-source engines — **ClamAV** (known signatures) and
 **YARA** (suspicious-behavior rules) — explains why a file was flagged, and leaves
